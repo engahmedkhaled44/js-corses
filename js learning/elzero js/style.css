@@ -1,0 +1,83 @@
+/* CSS */
+:root{
+  --bg-outer:#071c21;        /* لون الخلفية العام */
+  --bg-inner:#07282b;        /* لون داخل الكارد */
+  --card-border: rgba(255,255,255,0.06); /* حد خفيف */
+  --card-glow: rgba(183,255,0,0.06);     /* لمحة لون (اختياري) */
+}
+
+/* صفحة الخلفية (تقدر تغير الصورة الخلفية لو عايز) */
+.page-bg{
+  min-height:200px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:
+    radial-gradient(1200px 300px at 10% 10%, rgba(0,0,0,0.18), transparent 10%),
+    linear-gradient(180deg, rgba(0,10,12,0.25), rgba(0,0,0,0.4)),
+    var(--bg-outer);
+  /* مثال لو عايز تستخدم الصورة اللي رفعتها كخلفية */
+  /* background-image: url('/mnt/data/cb3eab76-9bb5-4fe4-b7dc-f26c6ca324d8.png'); */
+  background-size: cover;
+  background-position: center;
+}
+
+/* الكارد المستدير ذو الحد الناعم والظل الداخلي */
+.frost-card{
+  width: 520px;              /* غيّر المقاس لو محتاج */
+  height: 220px;
+  border-radius:14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.008)) , var(--bg-inner);
+  border: 1px solid var(--card-border);
+  box-shadow:
+     inset 0 1px 0 rgba(255,255,255,0.02),    /* بروز داخلي رقيق أعلى */
+     inset 0 -18px 40px rgba(0,0,0,0.5),      /* غمقان داخلي سفلي يعطي depth */
+     0 1px 0 rgba(0,0,0,0.5);                 /* ظل خارجي خفيف */
+  position: relative;
+  overflow: hidden;
+}
+
+/* رِسم حواف منقوشة رفيعة (خاصة الزوايا) */
+.frost-card::after{
+  content:"";
+  position:absolute;
+  inset:6px; /* داخل حدود الكارد */
+  border-radius:10px;
+  pointer-events:none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.006), rgba(0,0,0,0.06));
+  mix-blend-mode: overlay;
+}
+
+/* Optional: إضافة وهج بسيط لليمين والشمال */
+.frost-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:14px;
+  pointer-events:none;
+  background:
+    radial-gradient(120px 40px at 10% 25%, rgba(183,255,0,0.035), transparent 10%),
+    radial-gradient(120px 40px at 90% 75%, rgba(183,255,0,0.02), transparent 10%);
+}
+
+
+.gradient-card {
+  width: 500px;
+  height: 250px;
+  border-radius: 14px;
+  padding: 1px; /* مهم جداً للبوردر */
+  background: 
+      linear-gradient(
+        180deg,
+        rgba(255,255,255,0.09),
+        rgba(255,255,255,0.02)
+      ); /* تدرج البوردر */
+}
+
+.gradient-card > .inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: #07282b; /* الخلفية الداخلية */
+}
